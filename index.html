@@ -221,9 +221,10 @@ o(           )o
 <br>
 <br>
 
+<!--
 <a class="ram" href="rengolde-main/dancing-cat-ascii.html"><span class="light"></span>CLICK FOR RAM<span class="light"></span></a>
 
-<!--
+
 <h1><a href="rengolde-main/dancing-cat-ascii.html">CLICK FOR RAM</a></h1>
 -->
   
@@ -235,13 +236,13 @@ o(           )o
 </ul>
 <p>&copy; 2026 rengolde</p>
 
-<!-- makes it so button runs away (currently switched off: delete this line and the  line below to turn it on)
+<!-- makes it so button runs away (currently switched off: delete this line and the  line below to turn it on) -->
 
 <script>
   var ram = document.querySelector(".ram");
   var dodges = 0;
-  var MAX_DODGES = 8; // after this many escapes, it lets you catch it
-  var MARGIN = 12;    // stays at least this far from the screen edge
+  var MAX_DODGES = 5; // after this many escapes, it lets you catch it
+  var MARGIN = 16;    // stays at least this far from the screen edge
 
   ram.addEventListener("pointerenter", function (e) {
     // only mice dodge; no reduced motion; give up after MAX_DODGES
