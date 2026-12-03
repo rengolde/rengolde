@@ -90,36 +90,52 @@
 <script type="text/plain" id="poseD">
     /\_____/\
    /  >   <  \
-  ( =   3    )
+  ( =   3   = )
    \_________/
    --/(   )\--
       U   U
 </script>
- 
+
+<script type="text/plain" id="poseE">
+    /\_____/\
+   /  T   T  \
+  ( =   ~   = )
+   \_________/
+     /(   )\
+       U U
+</script>
+  
 <script>
   var FLOOR = "=                 =";
   function pose(id) {
     return document.getElementById(id).textContent.replace(/^\n/, "").replace(/\n$/, "").split("\n");
   }
-  var poses = { A: pose("poseA"), B: pose("poseB"), C: pose("poseC"), D: pose("poseD") };
- 
+  var poses = { A: pose("poseA"), B: pose("poseB"), C: pose("poseC"), D: pose("poseD"), E: pose("poseE") };
+
   // each step: which pose, and whether the cat is in the air (hopped up one line)
   var steps = [["A", false], ["B", true], ["D", false], ["C", true]];
   var SPEED = 300;   // milliseconds per frame. Smaller = faster.
-  var MAX_CATS = 32; // after this many, the button starts over at 1
- 
+  var MAX_CATS = 64; // click again at this many and the cats get upset
+
   function frame(step) {
     var lines = poses[step[0]].slice();
     if (step[1]) { lines.push(""); } else { lines.unshift(""); }
     lines.push(FLOOR);
     return lines.join("\n");
   }
- 
+  function upsetFrame() {
+    var lines = poses.E.slice();
+    lines.unshift("");
+    lines.push(FLOOR);
+    return lines.join("\n");
+  }
+
   var box = document.getElementById("cats");
   var btn = document.getElementById("more");
   var count = 1;
   var i = 0;
- 
+  var upset = false;
+
   function build() {
     box.textContent = "";
     for (var k = 0; k < count; k++) {
@@ -128,28 +144,43 @@
       box.appendChild(p);
     }
     // more cats = smaller cats, so they all fit
-    box.style.fontSize = "min(" + Math.max(0.7, 1.8 / Math.sqrt(count)) + "rem, 5.5vw)";
-    btn.textContent = "STOP THESE CATS!";
+    box.style.fontSize = "min(" + Math.max(0.5, 1.8 / Math.sqrt(count)) + "rem, 5.5vw)";
+    btn.textContent = upset ? "reset cats" : "more cats (" + count + ")";
   }
   function render() {
     var cats = box.children;
     for (var k = 0; k < cats.length; k++) {
-      // each cat is a step behind the last, so they dance out of sync
-      cats[k].textContent = frame(steps[(i + k) % steps.length]);
+      if (upset) {
+        cats[k].textContent = upsetFrame();
+      } else {
+        // each cat is a step behind the last, so they dance out of sync
+        cats[k].textContent = frame(steps[(i + k) % steps.length]);
+      }
     }
   }
- 
+
   btn.addEventListener("click", function () {
-    count = count * 2 > MAX_CATS ? 1 : count * 2;
+    if (upset) {
+      upset = false;
+      count = 1;
+    } else if (count >= MAX_CATS) {
+      upset = true;
+    } else {
+      count = count * 2;
+    }
     build();
     render();
   });
- 
+
   build();
   render();
   // people who prefer reduced motion get still cats
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(function () { i = (i + 1) % steps.length; render(); }, SPEED);
+    setInterval(function () {
+      if (upset) { return; }
+      i = (i + 1) % steps.length;
+      render();
+    }, SPEED);
   }
 </script>
 </body>
