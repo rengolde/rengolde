@@ -65,15 +65,15 @@ main { flex: 1; }
 
 .intro {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;;
-  flex-wrap: wrap;
-  gap: 1rem 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
 }
-.intro-cat {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.15;
+.cats {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .intro-ascii-text {
@@ -96,6 +96,7 @@ main { flex: 1; }
   font-size: 10px;
   line-height: 1.15;
 }
+
   
 </style>
 </head>
