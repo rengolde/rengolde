@@ -24,6 +24,43 @@ main { flex: 1; }
   ul { margin: 0.5rem 0; padding-left: 5ch; list-style: none; }
   li { margin-bottom: 0.75rem; }
   li::before { content: "- "; margin-left: -2ch; }
+  
+  .ram {
+  display: inline-block;
+  margin: 1.5rem 0;
+  padding: 0.6rem 1.2rem;
+  background: #d00;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid #fff;
+  animation: flash 1s steps(1) infinite;
+}
+.ram:hover, .ram:focus-visible {
+  background: #fff;
+  color: #d00;
+  outline: none;
+  animation: none;
+}
+.ram .light {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #fff;
+  margin: 0 0.8em;
+  animation: blink 1s steps(1) infinite;
+}
+.ram .light:last-child { animation-delay: -0.5s; }
+
+@keyframes flash { 0% { background: #d00; } 50% { background: #600; } }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ram, .ram .light { animation: none; }
+}
+  
 </style>
 </head>
 <body>
@@ -58,8 +95,11 @@ main { flex: 1; }
   <br>
   <br>
 
-<h1><a href="rengolde-main/dancing-cat-ascii.html">CLICK FOR RAM</a></h1>
+<a class="ram" href="rengolde-main/dancing-cat-ascii.html"><span class="light"></span>CLICK FOR RAM<span class="light"></span></a>
 
+<!--
+<h1><a href="rengolde-main/dancing-cat-ascii.html">CLICK FOR RAM</a></h1>
+-->
   
 </main> 
 
