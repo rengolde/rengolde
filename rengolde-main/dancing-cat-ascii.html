@@ -145,7 +145,6 @@
     }
     // more cats = smaller cats, so they all fit
     box.style.fontSize = "min(" + Math.max(0.5, 1.8 / Math.sqrt(count)) + "rem, 5.5vw)";
-    btn.textContent = upset ? "reset cats" : "more cats (" + count + ")";
   }
   function render() {
     var cats = box.children;
