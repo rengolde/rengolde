@@ -60,7 +60,9 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ram, .ram .light { animation: none; }
 }
-  
+
+  .ram { transition: transform 0.2s ease-out; }
+
 </style>
 </head>
 <body>
@@ -113,5 +115,38 @@ main { flex: 1; }
 </ul>
 <p>&copy; 2026 rengolde</p>
 
+
+<!-- makes it so button runs away -->
+  
+<script>
+  var ram = document.querySelector(".ram");
+  var dodges = 0;
+  var MAX_DODGES = 8; // after this many escapes, it lets you catch it
+  var x = 0, y = 0;
+
+  ram.addEventListener("pointerenter", function (e) {
+    // only mice dodge; no reduced motion; give up after MAX_DODGES
+    if (e.pointerType !== "mouse") { return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    if (dodges >= MAX_DODGES) { return; }
+    dodges++;
+
+    var r = ram.getBoundingClientRect();
+    var nx, ny, tries = 0;
+    do {
+      nx = Math.random() * (window.innerWidth - r.width);
+      ny = Math.random() * (window.innerHeight - r.height);
+      tries++;
+    } while (
+      Math.hypot(nx + r.width / 2 - e.clientX, ny + r.height / 2 - e.clientY) < 200 &&
+      tries < 20
+    );
+
+    x += nx - r.left;
+    y += ny - r.top;
+    ram.style.transform = "translate(" + x + "px, " + y + "px)";
+  });
+</script>
+  
 </body>
 </html>
