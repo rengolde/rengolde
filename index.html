@@ -81,6 +81,16 @@ main { flex: 1; }
 </head>
 <body>
 
+<pre class="intro-ascii-text" aria-hidden="true">
+ (                                             )                        
+ )\   )   (  (     (            (  (     (  ( /(          ) (  (    (   
+((_| /(  ))\ )(   ))\ (    (    )\))(   ))\ )\())`  )  ( /( )\))(  ))\  
+ _ )(_))/((_|()\ /((_))\ ) )\  ((_)()\ /((_|(_)\ /(/(  )(_)|(_))\ /((_) 
+| ((_)_(_))( ((_|_)) _(_/(((_) _(()((_|_)) | |(_|(_)_\((_)_ (()(_|_))   
+| / _` | || | '_/ -_) ' \)|_-< \ V  V / -_)| '_ \ '_ \) _` / _` |/ -_)  
+|_\__,_|\_,_|_| \___|_||_|/__/  \_/\_/\___||_.__/ .__/\__,_\__, |\___|  
+                                                |_|        |___/        
+</pre>
 
 
   
@@ -159,7 +169,7 @@ main { flex: 1; }
   var ram = document.querySelector(".ram");
   var dodges = 0;
   var MAX_DODGES = 8; // after this many escapes, it lets you catch it
-  var x = 0, y = 0;
+  var MARGIN = 12;    // stays at least this far from the screen edge
 
   ram.addEventListener("pointerenter", function (e) {
     // only mice dodge; no reduced motion; give up after MAX_DODGES
@@ -168,20 +178,32 @@ main { flex: 1; }
     if (dodges >= MAX_DODGES) { return; }
     dodges++;
 
+    // find the button's home spot, even if it is partway through a slide
     var r = ram.getBoundingClientRect();
+    var m = new DOMMatrix(getComputedStyle(ram).transform);
+    var homeLeft = r.left - m.m41;
+    var homeTop = r.top - m.m42;
+
+    var maxX = document.documentElement.clientWidth - r.width - MARGIN;
+    var maxY = document.documentElement.clientHeight - r.height - MARGIN;
+
     var nx, ny, tries = 0;
     do {
-      nx = Math.random() * (window.innerWidth - r.width);
-      ny = Math.random() * (window.innerHeight - r.height);
+      nx = MARGIN + Math.random() * Math.max(0, maxX - MARGIN);
+      ny = MARGIN + Math.random() * Math.max(0, maxY - MARGIN);
       tries++;
     } while (
       Math.hypot(nx + r.width / 2 - e.clientX, ny + r.height / 2 - e.clientY) < 200 &&
       tries < 20
     );
 
-    x += nx - r.left;
-    y += ny - r.top;
-    ram.style.transform = "translate(" + x + "px, " + y + "px)";
+    ram.style.transform = "translate(" + (nx - homeLeft) + "px, " + (ny - homeTop) + "px)";
+  });
+
+  // if the window changes size, send the button home so it can't end up off screen
+  window.addEventListener("resize", function () {
+    ram.style.transform = "";
+    dodges = 0;
   });
 </script>
   
