@@ -6,98 +6,105 @@
 <title>rengolde industries</title>
 <style>
   :root { color-scheme: light dark; }
- body {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
-  font-size: 14px;
-  line-height: 1.5;
-  max-width: 68ch;
-  margin: 0 auto;
-  padding: 1.5rem 1rem;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  body {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 68ch;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
   .indent { margin-left: 2rem; }
-}
-main { flex: 1; }
+  main { flex: 1; }
   h1 { font-size: 1.5em; margin: 2rem 0 0.5rem; }
   h2 { font-size: 1.5em; margin: 2rem 0 0.5rem; }
   ul { margin: 0.5rem 0; padding-left: 5ch; list-style: none; }
   li { margin-bottom: 0.75rem; }
   li::before { content: "- "; margin-left: -2ch; }
-  
+
   .ram {
-  display: inline-block;
-  margin: 1.5rem 0;
-  padding: 0.6rem 1.2rem;
-  background: #d00;
-  color: #fff;
-  font: inherit;
-  font-weight: bold;
-  text-decoration: none;
-  border: 2px solid #fff;
-  animation: flash 1s steps(1) infinite;
-}
-.ram:hover, .ram:focus-visible {
-  background: #fff;
-  color: #d00;
-  outline: none;
-  animation: none;
-}
-.ram .light {
-  display: inline-block;
-  width: 0.6em;
-  height: 0.6em;
-  border-radius: 50%;
-  background: #fff;
-  margin: 0 0.8em;
-  animation: blink 1s steps(1) infinite;
-}
-.ram .light:last-child { animation-delay: -0.5s; }
+    display: inline-block;
+    margin: 1.5rem 0;
+    padding: 0.6rem 1.2rem;
+    background: #d00;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid #fff;
+    animation: flash 1s steps(1) infinite;
+    transition: transform 0.2s ease-out;
+  }
+  .ram:hover, .ram:focus-visible {
+    background: #fff;
+    color: #d00;
+    outline: none;
+    animation: none;
+  }
+  .ram .light {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: #fff;
+    margin: 0 0.8em;
+    animation: blink 1s steps(1) infinite;
+  }
+  .ram .light:last-child { animation-delay: -0.5s; }
 
-@keyframes flash { 0% { background: #d00; } 50% { background: #600; } }
-@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
+  @keyframes flash { 0% { background: #d00; } 50% { background: #600; } }
+  @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .ram, .ram .light { animation: none; }
-}
+  @media (prefers-reduced-motion: reduce) {
+    .ram, .ram .light { animation: none; }
+  }
 
-  .ram { transition: transform 0.2s ease-out; }
+  /* row 1: intro text with the first cat on its right */
+  .intro {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem 1rem;
+  }
+  .intro-cat {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.15;
+  }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-.cats {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
+  /* row 2: the other three cats side by side */
+  .cats {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
 
-.intro-ascii-text {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.15;
-}
-.ugly-cat {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.15;
-}
-.mifi-cat {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.15;
-}
-.buni {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.15;
-}
-
-  
+  .intro-ascii-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  .ugly-cat {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+  .mifi-cat {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+  .buni {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.15;
+  }
 </style>
 </head>
 <body>
@@ -113,11 +120,9 @@ main { flex: 1; }
                                                 |_|        |___/        
 </pre>
 
+<main>
 
-  
-<main>  
-
-
+<!-- ROW 1: intro text + first cat on the right -->
 <div class="intro">
   <div>
     <h1>welcome to my webpage! :)</h1>
@@ -125,8 +130,6 @@ main { flex: 1; }
     <p>santa barbara, usa</p>
     <p>i made a website! look at me! :D</p>
   </div>
-
-  <div class="cats">
 
 <pre class="intro-cat" aria-hidden="true">
    /\_______/\
@@ -137,6 +140,10 @@ main { flex: 1; }
    o( _____ )o
      U     U
 </pre>
+</div>
+
+<!-- ROW 2: the other three cats -->
+<div class="cats">
 
 <pre class="ugly-cat" aria-hidden="true">
   /\       /\
@@ -173,9 +180,7 @@ o(           )o
          ╰╯ ╰╯
 </pre>
 
-  </div>
 </div>
-  
 
 <h2>links</h2>
 <p>everyone needs to know all about my digital footprint</p>
@@ -183,7 +188,6 @@ o(           )o
   <li><a href="https://soundcloud.com/laulen-139015351/">soundcloud</a> some of my best DJ ids</li>
   <li><a href="https://open.spotify.com/user/dmm8c9c4wxhzojh7n6latrt5t?si=1f5151e967bb444e">spotify</a> i love music</li>
 </ul>
-  
 
 <h2>writing</h2>
 <p>notes, thoughts, rants.</p>
@@ -192,46 +196,40 @@ o(           )o
 </ul>
 
 <h2>book shelf</h2>
-  <p>some of my favorite papers</p>
-  <ul>
-    <li><a href="rengolde-main/article-philosophy-links.html">to the book shelf</a> sooo philosophical!</li>
-  </ul>
+<p>some of my favorite papers</p>
+<ul>
+  <li><a href="rengolde-main/article-philosophy-links.html">to the book shelf</a> sooo philosophical!</li>
+</ul>
 
+<h2>games</h2>
+<p>: a physical or mental competition conducted according to rules with the participants in direct opposition to each other</p>
+<ul>
+  <li>tba</li>
+</ul>
 
- <h2>games</h2>
-  <p>: a physical or mental competition conducted according to rules with the participants in direct opposition to each other</p>
-  <ul>
-    <li>tba</li>
-  </ul>
+<h2>recipes</h2>
+<p>mmmm yummy vegan food</p>
+<ul>
+  <li><a href="rengolde-main/ren-kitchen.html">come chef it up</a> yum yum yum</li>
+</ul>
 
- <h2>recipes</h2>
-  <p>mmmm yummy vegan food</p>
-  <ul>
-    <li><a href="rengolde-main/ren-kitchen.html">come chef it up</a> yum yum yum</li>
-  </ul>
-  
-  <br>
-  <br>
+<br>
+<br>
 
 <a class="ram" href="rengolde-main/dancing-cat-ascii.html"><span class="light"></span>CLICK FOR RAM<span class="light"></span></a>
 
-
 <h1><a href="rengolde-main/dancing-cat-ascii.html">CLICK FOR RAM</a></h1>
 
-  
-</main> 
+</main>
 
-  
-  
 <h2>contact me</h2>
 <ul>
   <li><a href="mailto:laurenguldberg@gmail.com">laurenguldberg@gmail.com</a></li>
 </ul>
 <p>&copy; 2026 rengolde</p>
 
+<!-- makes it so button runs away (currently switched off: delete this line and the  line below to turn it on)
 
-<!-- makes it so button runs away 
-  
 <script>
   var ram = document.querySelector(".ram");
   var dodges = 0;
@@ -273,7 +271,7 @@ o(           )o
     dodges = 0;
   });
 </script>
-  -->
-  
+-->
+
 </body>
 </html>
