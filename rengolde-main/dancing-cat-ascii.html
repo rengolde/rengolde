@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE RAM!!!!!!!!! YAY!!!!!!!!</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #121212;
+    color: #e6e6e6;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .page { max-width: 68ch; margin: 0 auto; padding: 2rem 1rem 4rem; text-align: center; }
+  .page > a { color: inherit; display: block; text-align: left; }
+  h1 { font-size: 1em; margin: 2rem 0 0.5rem; }
+  #cats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: min(1.8rem, 5.5vw);
+    line-height: 1.15;
+    color: #9ab5d6;
+  }
+  .cat { margin: 0; text-align: left; }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 1px solid #5f82ae;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+  }
+  button:hover, button:focus-visible { background: #1e2a3a; outline: none; }
+</style>
+</head>
+<body>
+<div class="page">
+ 
+  <a href="index.html">&lt; back home</a>
+ 
+  <h1>FREE RAM!!!!!!!!! YAY!!!!!!!!</h1>
+ 
+  <!-- First frame shown if JavaScript is off; the script below swaps in the rest -->
+  <div id="cats" aria-label="Chibi ASCII cats dancing"><pre class="cat">
+ 
+    /\_____/\
+   /  ^   ^  \
+ \( =   w   = )/
+   \_________/
+      (   )
+       U U  ~
+=                 =</pre></div>
+ 
+  <div><button id="more" type="button">STOP THESE CATS!!</button></div>
+ 
+</div>
+ 
+<!-- POSES: each one is 6 lines. Edit these to change how the cat looks. -->
+<script type="text/plain" id="poseA">
+    /\_____/\
+   /  ^   ^  \
+ \( =   3   = )/
+   \_________/
+      (   )
+       U U  ~
+</script>
+<script type="text/plain" id="poseB">
+    /\_____/\
+   /  ^   ^  \
+ \( =   w   = )
+   \_________/
+      (   )\
+  ~    U U
+</script>
+<script type="text/plain" id="poseC">
+    /\_____/\
+   /  ^   ^  \
+  ( =   w   = )/
+   \_________/
+     /(   )
+       U U  ~
+</script>
+<script type="text/plain" id="poseD">
+    /\_____/\
+   /  >   <  \
+  ( =   3    )
+   \_________/
+   --/(   )\--
+      U   U
+</script>
+ 
+<script>
+  var FLOOR = "=                 =";
+  function pose(id) {
+    return document.getElementById(id).textContent.replace(/^\n/, "").replace(/\n$/, "").split("\n");
+  }
+  var poses = { A: pose("poseA"), B: pose("poseB"), C: pose("poseC"), D: pose("poseD") };
+ 
+  // each step: which pose, and whether the cat is in the air (hopped up one line)
+  var steps = [["A", false], ["B", true], ["D", false], ["C", true]];
+  var SPEED = 300;   // milliseconds per frame. Smaller = faster.
+  var MAX_CATS = 32; // after this many, the button starts over at 1
+ 
+  function frame(step) {
+    var lines = poses[step[0]].slice();
+    if (step[1]) { lines.push(""); } else { lines.unshift(""); }
+    lines.push(FLOOR);
+    return lines.join("\n");
+  }
+ 
+  var box = document.getElementById("cats");
+  var btn = document.getElementById("more");
+  var count = 1;
+  var i = 0;
+ 
+  function build() {
+    box.textContent = "";
+    for (var k = 0; k < count; k++) {
+      var p = document.createElement("pre");
+      p.className = "cat";
+      box.appendChild(p);
+    }
+    // more cats = smaller cats, so they all fit
+    box.style.fontSize = "min(" + Math.max(0.7, 1.8 / Math.sqrt(count)) + "rem, 5.5vw)";
+    btn.textContent = "STOP THESE CATS!";
+  }
+  function render() {
+    var cats = box.children;
+    for (var k = 0; k < cats.length; k++) {
+      // each cat is a step behind the last, so they dance out of sync
+      cats[k].textContent = frame(steps[(i + k) % steps.length]);
+    }
+  }
+ 
+  btn.addEventListener("click", function () {
+    count = count * 2 > MAX_CATS ? 1 : count * 2;
+    build();
+    render();
+  });
+ 
+  build();
+  render();
+  // people who prefer reduced motion get still cats
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () { i = (i + 1) % steps.length; render(); }, SPEED);
+  }
+</script>
+</body>
+</html>

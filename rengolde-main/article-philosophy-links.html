@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookshelf</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #121212;
+    color: #e6e6e6;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .page { max-width: 68ch; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .page > a { color: inherit; }
+  h1 { font-size: 1em; margin: 2rem 0 0.5rem; }
+  .note { margin: 0 0 3rem; opacity: 0.7; }
+ 
+  /* One shelf = one row of books. Copy a whole <div class="shelf"> to add another row. */
+  .shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 1.25rem 1rem 0; /* top room for a book to lift when hovered */
+    margin-bottom: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 10px solid #2c3036;
+    box-shadow: 0 6px 0 -1px #1d2025;
+  }
+ 
+  /* One book = one link */
+  .book {
+    flex: 0 0 auto;
+    width: var(--w, 48px);
+    height: var(--h, 210px);
+    background:
+      linear-gradient(to right, rgba(255,255,255,0.14), rgba(0,0,0,0.16)),
+      var(--c, #6f8fb8);
+    color: #0c121a;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px 2px 0 0;
+    border-top: 6px double rgba(255, 255, 255, 0.35);
+    border-bottom: 6px double rgba(255, 255, 255, 0.35);
+    box-sizing: border-box;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .book span {
+    writing-mode: vertical-rl;
+    font-size: 0.95rem;
+    padding: 0.75rem 0;
+    max-height: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .book:hover,
+  .book:focus-visible {
+    outline: none;
+    transform: translateY(-8px);
+    box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.95), 0 0 12px 2px rgba(255, 255, 255, 0.3);
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .book { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+ 
+  <a href="index.html">&lt; back home</a>
+ 
+  <h1>BOOKSHELF</h1>
+  <p class="note">Click a book to read it.</p>
+ 
+  <!--
+    TO ADD A BOOK: copy one <a class="book"> line, then change:
+      href   = the PDF's file name (keep the PDF in the same folder as this page)
+      text   = the title shown on the spine
+      --c    = spine color, --h = height, --w = thickness
+  -->
+ 
+  <div class="shelf">
+    <a class="book" href="belief-in-god.pdf" target="_blank" rel="noopener" style="--c:#6f8fb8; --h:210px; --w:50px;"><span>believe in god?</span></a>
+    <a class="book" href="gender-zine.pdf" target="_blank" rel="noopener" style="--c:#96b2d4; --h:240px; --w:44px;"><span>gender binary in music</span></a>
+ <!--  
+    <a class="book" href="zine.pdf" target="_blank" rel="noopener" style="--c:#5f82ae; --h:195px; --w:56px;"><span>My Zine</span></a>
+    <a class="book" href="notes.pdf" target="_blank" rel="noopener" style="--c:#a9c0dd; --h:225px; --w:40px;"><span>Notes</span></a>
+    <a class="book" href="essay.pdf" target="_blank" rel="noopener" style="--c:#7f9cc4; --h:205px; --w:52px;"><span>An Essay</span></a>
+  </div>
+ 
+  <div class="shelf">
+    <a class="book" href="book-one.pdf" target="_blank" rel="noopener" style="--c:#6a8cb6; --h:230px; --w:46px;"><span>Book Title One</span></a>
+    <a class="book" href="book-two.pdf" target="_blank" rel="noopener" style="--c:#9ab5d6; --h:200px; --w:54px;"><span>Book Title Two</span></a>
+    <a class="book" href="book-three.pdf" target="_blank" rel="noopener" style="--c:#5a7fad; --h:245px; --w:42px;"><span>Book Title Three</span></a>
+  -->
+    
+  </div>
+ 
+</div>
+</body>
+</html>
