@@ -110,6 +110,15 @@
     line-height: 1.15;
   }
 
+a.buni-link,
+a.buni-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+a.buni-link:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 4px;
+}
   
 .cats pre {
   cursor: pointer;
@@ -525,15 +534,6 @@ o(           )o
   bigCat.style.cursor = "pointer";
   bigCat.style.userSelect = "none";
   bigCat.addEventListener("click", blink);
-
-.buni-link {
-  color: inherit;
-  text-decoration: none;
-}
-.buni-link:focus-visible {
-  outline: 1px dashed currentColor;
-  outline-offset: 4px;
-}
   
 </script>
 
