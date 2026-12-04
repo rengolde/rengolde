@@ -127,11 +127,94 @@
 @media (prefers-reduced-motion: reduce) {
   .cats pre.jump { animation: none; }
 }
+
+.flowers {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;  /* clicks go through to the page underneath */
+  z-index: 50;
+  opacity: 0.85;
+  overflow: hidden;
+}
+.flowers pre {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+/* on small screens, show fewer flowers so they don't crowd the text */
+@media (max-width: 480px) {
+  .flowers pre:nth-child(n+4) { display: none; }
+}
   
 </style>
 </head>
 <body>
 
+<!-- floating page flower -->
+
+<div class="flowers" aria-hidden="true">
+<pre>
+ @
+ |
+\|
+ |/
+ |
+</pre>
+<pre>
+ \|/
+-(@)-
+ /|\
+  |
+ \|
+  |/
+  |
+  |
+</pre>
+<pre>
+  .-.
+ ( o )
+ '-|-'
+   |
+  \|/
+   |
+   |
+   |
+</pre>
+<pre>
+ ,^,
+ (_)
+  |
+ \|/
+  |
+  |
+</pre>
+<pre>
+ \ | /
+ -(@)-
+ / | \
+   |
+  \|
+   |/
+   |
+   |
+   |
+</pre>
+<pre>
+ @
+ |
+\|
+ |/
+ |
+</pre>
+</div> 
+
+  
 <pre class="intro-ascii-text" role="button" tabindex="0" aria-pressed="false" aria-label="laurens webpage title. press to set it on fire">
  (                                             )                        
  )\   )   (  (     (            (  (     (  ( /(          ) (  (    (   
