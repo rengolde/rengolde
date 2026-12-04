@@ -109,6 +109,25 @@
     font-size: 10px;
     line-height: 1.15;
   }
+
+  
+.cats pre {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cats pre.jump { animation: jerk 0.3s ease-out; }
+
+@keyframes jerk {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(-16px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cats pre.jump { animation: none; }
+}
+  
 </style>
 </head>
 <body>
@@ -282,6 +301,23 @@ o(           )o
   });
 </script>
 
+<!-- script that makes cats jump -->
+  
+<script>
+  // each little cat jumps once when clicked, and again on every click
+  document.querySelectorAll(".cats pre").forEach(function (cat) {
+    cat.addEventListener("click", function () {
+      cat.classList.remove("jump");
+      void cat.offsetWidth;  // restarts the jump if you click again quickly
+      cat.classList.add("jump");
+    });
+    cat.addEventListener("animationend", function () {
+      cat.classList.remove("jump");
+    });
+  });
+</script>
+  
+  
 <!-- script that animates fire header -->
   
 <script>
