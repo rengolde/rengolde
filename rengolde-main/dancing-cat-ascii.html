@@ -59,9 +59,12 @@
                   </pre></div>
  
   <div><button id="more" type="button">STOP THESE CATS!!</button></div>
- 
+  
 </div>
- 
+
+  
+
+  
 <!-- POSES: each one is 6 lines. Edit these to change how the cat looks. -->
 <script type="text/plain" id="poseA">
     /\_____/\
@@ -184,7 +187,34 @@
 </script>
 
 <br>
-<p>&copy; 2026 rengolde</p>
 
+  
+<div style="max-width: 68ch; margin: 0 auto; padding: 0 1rem;">
+<iframe id="sc" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2308780346&color=%23202a37&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
+</div>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+  var widget = SC.Widget(document.getElementById("sc"));
+  var EVENTS = ["click", "touchend", "keydown"];
+
+  widget.bind(SC.Widget.Events.READY, function () {
+    widget.setVolume(60);  // 0 is silent, 100 is full volume
+  });
+
+  // loop the song
+  widget.bind(SC.Widget.Events.FINISH, function () {
+    widget.seekTo(0);
+    widget.play();
+  });
+
+  // start on the first click, tap, or key press anywhere on the page
+  function start() {
+    widget.play();
+    EVENTS.forEach(function (e) { document.removeEventListener(e, start); });
+  }
+  EVENTS.forEach(function (e) { document.addEventListener(e, start); });
+</script>
+  
 </body>
 </html>
