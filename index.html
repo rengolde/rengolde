@@ -364,6 +364,44 @@ o(           )o
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
   });
 </script>
+
+<!-- make big cat blink -->
+  
+<script>
+  var bigCat = document.querySelector(".intro-cat");
+  var OPEN = "(  0     0  )";
+  var SHUT = "(  -     -  )";
+  var BLINK_MS = 150;  // how long the eyes stay shut
+
+  function setEyes(from, to) {
+    bigCat.textContent = bigCat.textContent.replace(from, to);
+  }
+
+  function blink() {
+    setEyes(OPEN, SHUT);
+    setTimeout(function () { setEyes(SHUT, OPEN); }, BLINK_MS);
+  }
+
+  function scheduleBlink() {
+    var wait = 2000 + Math.random() * 3000;  // blinks every 2 to 5 seconds
+    setTimeout(function () {
+      blink();
+      // now and then, blink twice
+      if (Math.random() < 0.25) { setTimeout(blink, BLINK_MS * 2); }
+      scheduleBlink();
+    }, wait);
+  }
+
+  // people who prefer reduced motion get eyes that stay open
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    scheduleBlink();
+  }
+
+  // clicking the cat makes it blink too
+  bigCat.style.cursor = "pointer";
+  bigCat.style.userSelect = "none";
+  bigCat.addEventListener("click", blink);
+</script>
   
 </body>
 </html>
