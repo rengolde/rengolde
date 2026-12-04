@@ -89,10 +89,8 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.15;
-  cursor: pointer;
   user-select: none;
 }
-.intro-ascii-text:focus-visible { outline: 1px dashed currentColor; outline-offset: 4px; }
   
   .ugly-cat {
     margin: 0;
@@ -263,7 +261,7 @@ o(@)o
 </div> 
 
   
-<pre class="intro-ascii-text" role="button" tabindex="0" aria-pressed="false" aria-label="laurens webpage title. press to set it on fire">
+<pre class="intro-ascii-text" role="img" aria-label="laurens webpage title">
  (                                             )                        
  )\   )   (  (     (            (  (     (  ( /(          ) (  (    (   
 ((_| /(  ))\ )(   ))\ (    (    )\))(   ))\ )\())`  )  ( /( )\))(  ))\  
@@ -469,33 +467,15 @@ o(           )o
     return i < FLAME_LINES ? flip(line) : line;
   });
 
-  var burning = null;
   var showB = false;
 
-  function show(lines) { title.textContent = lines.join("\n"); }
-
-  function toggle() {
-    // people who prefer reduced motion get a still title
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-    if (burning) {
-      clearInterval(burning);
-      burning = null;
-      showB = false;
-      show(calm);
-      title.setAttribute("aria-pressed", "false");
-    } else {
-      burning = setInterval(function () {
-        showB = !showB;
-        show(showB ? flicker : calm);
-      }, SPEED);
-      title.setAttribute("aria-pressed", "true");
-    }
+  // the fire is always burning (except for people who prefer reduced motion)
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () {
+      showB = !showB;
+      title.textContent = (showB ? flicker : calm).join("\n");
+    }, SPEED);
   }
-
-  title.addEventListener("click", toggle);
-  title.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-  });
 </script>
 
 <!-- make big cat blink -->
