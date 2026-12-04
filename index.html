@@ -85,11 +85,15 @@
     margin-top: 1.5rem;
   }
 
-  .intro-ascii-text {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.15;
-  }
+.intro-ascii-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.15;
+  cursor: pointer;
+  user-select: none;
+}
+.intro-ascii-text:focus-visible { outline: 1px dashed currentColor; outline-offset: 4px; }
+  
   .ugly-cat {
     margin: 0;
     font-size: 10px;
@@ -109,7 +113,7 @@
 </head>
 <body>
 
-<pre class="intro-ascii-text" aria-hidden="true">
+<pre class="intro-ascii-text" role="button" tabindex="0" aria-pressed="false" aria-label="laurens webpage title. press to set it on fire">
  (                                             )                        
  )\   )   (  (     (            (  (     (  ( /(          ) (  (    (   
 ((_| /(  ))\ )(   ))\ (    (    )\))(   ))\ )\())`  )  ( /( )\))(  ))\  
@@ -278,5 +282,52 @@ o(           )o
   });
 </script>
 
+<!-- script that animates fire header -->
+  
+<script>
+  var title = document.querySelector(".intro-ascii-text");
+  var calm = title.textContent.split("\n");  // frame 1: the art exactly as written
+  var SPEED = 250;                           // milliseconds per frame. Smaller = faster.
+  var FLAME_LINES = 2;                       // how many lines at the top flicker
+
+  // frame 2: flip the flames on the top lines, ( <-> ) and / <-> \
+  function flip(line) {
+    return line.replace(/[()\/\\]/g, function (c) {
+      return { "(": ")", ")": "(", "/": "\\", "\\": "/" }[c];
+    });
+  }
+  var flicker = calm.map(function (line, i) {
+    return i < FLAME_LINES ? flip(line) : line;
+  });
+
+  var burning = null;
+  var showB = false;
+
+  function show(lines) { title.textContent = lines.join("\n"); }
+
+  function toggle() {
+    // people who prefer reduced motion get a still title
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    if (burning) {
+      clearInterval(burning);
+      burning = null;
+      showB = false;
+      show(calm);
+      title.setAttribute("aria-pressed", "false");
+    } else {
+      burning = setInterval(function () {
+        showB = !showB;
+        show(showB ? flicker : calm);
+      }, SPEED);
+      title.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  title.addEventListener("click", toggle);
+  title.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
+</script>
+  
 </body>
 </html>
